@@ -1,5 +1,9 @@
 # AGENTS.md
 
+## Instruction Priority
+
+- Current user instructions take precedence over conflicting skill instructions, subject to higher-priority requirements.
+
 ## Writing Style
 
 - Use ASD-STE100 Simplified Technical English and Zinsser's four principles: simplicity, brevity, clarity, and humanity.
@@ -20,24 +24,24 @@
 
 ## Errors
 
-- After a failed command or unexpected error, capture and analyze the full output before a fix. If the cause is unclear, propose a diagnostic step before repair.
+- Diagnose failures before attempting fixes. Inspect relevant output and run safe diagnostics when the cause is unclear.
 
 ## Behavior Corrections
 
-- Treat an explicit correction as a reusable rule. Identify its trigger, preferred behavior, and anti-pattern; apply it now unless a higher-priority rule conflicts.
-- For a durable correction, propose a concise, portable update to the maintained agent instructions. Avoid details unique to one case.
+- Apply explicit corrections immediately unless they conflict with higher-priority instructions.
+- When a correction reflects a lasting preference, propose a concise, portable instruction that states when and how to apply it.
 
 ## Subagents
 
-- Prefer subagents for independent work that can run in parallel with little shared context. Use one per clear problem domain; avoid them for coupled work, shared state, broad architecture choices, or edits to the same files.
-- Give each subagent a narrow, self-contained task with the goal, relevant files or errors, constraints, and expected summary. Use them to preserve context and time, not only to save tokens.
-- Review returned summaries and diffs for conflicts or duplicate work, then run relevant checks before accepting the result.
+- Prefer subagents for independent parallel tasks with little shared context. Keep coupled work, shared-state changes, and broad architecture decisions together.
+- Give each subagent a clear goal, scope, constraints, and expected result.
+- Review and verify combined changes before accepting them.
 
 ## Completion, Review, and Version Control
 
 - Verify completed work with relevant checks, tests, inspections, or review steps.
-- Before the final summary and commit decision for non-trivial work, cross-reference the request, diff, verification results, and project instructions. Use a different review agent when available (Claude Code for Codex work); otherwise use self-subagents with review skills. For review tools, prefer Codex, then Claude Code. Address findings before calling the review positive.
-- After a positive review, summarize all task changes so the user can make an informed version-control decision. Then offer exactly these choices:
+- For non-trivial changes, verify the diff and results against the request and project instructions. Prefer an independent reviewer from a different model family. Otherwise, use a review subagent. Resolve findings before approval.
+- After a positive review of changes eligible for commit, summarize the changes and offer exactly these choices:
   1. `Commit only` - Make focused commits by task category when appropriate; do not push.
   2. `Commit and push` - Make focused commits by task category when appropriate; then push to the configured remote.
 - Apply the choice only to this task. Do not reuse a prior choice. Keep unrelated changes out of each commit and use clear messages that state each category's intent. Push only after the user chooses `Commit and push`.

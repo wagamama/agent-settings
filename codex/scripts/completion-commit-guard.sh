@@ -18,15 +18,13 @@ cat >&2 <<'EOF'
 
 COMPLETION WORKFLOW GUARD
 
-This task left uncommitted git changes. Before a final answer, follow the user's
-"Completion, Review, and Commit Workflow":
+The working tree contains uncommitted changes. Check which changes belong
+to this task. Follow the shared Verification and Review and Version Control
+instructions. After a positive review of changes eligible for commit,
+summarize the task changes and offer exactly these choices:
 
-1. Verify/review the completed work with relevant checks.
-2. Summarize all changes made in this task.
-3. Ask exactly:
-   1. `Do not commit` - Leave all changes uncommitted.
-   2. `Commit only` - Create one or more commits, grouped by task category when appropriate, but do not push.
-   3. `Commit and push` - Create one or more commits, grouped by task category when appropriate, then push to the configured remote.
+1. `Commit only` — Create focused commits. Do not push.
+2. `Commit and push` — Create focused commits and push to the configured remote.
 
 Do not reuse an earlier commit decision for this task.
 

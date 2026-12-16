@@ -1,5 +1,10 @@
 # AGENTS.md
 
+## Maintaining Shared Instructions
+
+- Add standing instructions for durable preferences, policies, and workflows.
+- Add model-specific workarounds only for demonstrated failures. Reassess them when upgrading models.
+
 ## Agent Instructions Sync
 
 - Treat `codex/AGENTS.md` as the only maintained source for shared coding-agent instructions.
